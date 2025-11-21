@@ -89,6 +89,7 @@ Rails.application.configure do
 
   # Better log formatting
   config.lograge.enabled = true
+  config.lograge.formatter = Lograge::Formatters::Json.new
 
   config.lograge.custom_payload do |controller|
     { key: controller.signature_key_id } if controller.respond_to?(:signed_request?) && controller.signed_request?
